@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>field notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAE6DA;
+  --paper-2:#DFDACB;
+  --ink:#2B3328;
+  --line:#C9C2AE;
+  --rust:#B5652F;
+  --moss:#5C6E4F;
+  --muted:#7C7965;
+  --display:'Newsreader',serif;
+  --body:'Public Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+}
+.wrap{
+  max-width:880px;
+  margin:0 auto;
+  padding:60px 26px 120px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:22px;
+  margin-bottom:40px;
+  flex-wrap:wrap;
+  gap:14px;
+}
+h1{
+  font-family:var(--display);
+  font-style:italic;
+  font-weight:600;
+  font-size:40px;
+}
+.count{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.composer{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px;
+  margin-bottom:44px;
+  border-radius:2px;
+}
+.composer textarea{
+  width:100%;
+  background:transparent;
+  border:none;
+  font-family:var(--display);
+  font-size:18px;
+  color:var(--ink);
+  resize:vertical;
+  outline:none;
+  min-height:70px;
+}
+.composer textarea::placeholder{color:var(--muted);font-style:italic;}
+.tag-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:16px;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.tag-options{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.tag-btn{
+  font-family:var(--mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  padding:7px 12px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  border-radius:2px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.tag-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.tag-btn svg{width:12px;height:12px;}
+.save-btn{
+  font-family:var(--mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  background:var(--rust);
+  color:var(--paper);
+  border:none;
+  padding:10px 18px;
+  cursor:pointer;
+  border-radius:2px;
+}
+.entries{
+  border-top:1px solid var(--line);
+}
+.entry{
+  padding:26px 0;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  gap:20px;
+  align-items:start;
+}
+@media (max-width:640px){
+  .entry{grid-template-columns:1fr;gap:8px;}
+}
+.entry-date{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+  padding-top:4px;
+}
+.entry-text{
+  font-family:var(--display);
+  font-size:18px;
+  line-height:1.5;
+}
+.entry-tag{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--moss);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  height:fit-content;
+}
+.entry-tag svg{width:13px;height:13px;}
+.delete-btn{
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:11px;
+  cursor:pointer;
+  text-decoration:underline;
+  padding:0;
+  margin-top:6px;
+}
+.empty{
+  padding:50px 0;
+  text-align:center;
+  color:var(--muted);
+  font-family:var(--display);
+  font-style:italic;
+  font-size:17px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>field notes</h1>
+    <div class="count" id="entryCount">0 entries recorded</div>
+  </header>
+
+  <div class="composer">
+    <textarea id="entryInput" placeholder="what did you notice today"></textarea>
+    <div class="tag-row">
+      <div class="tag-options">
+        <button class="tag-btn active" data-tag="sighting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-3 4-3 6-3 6l3 3 3-3s0-2-3-6z"/><path d="M8 20c1-2 2-3 4-3s3 1 4 3"/></svg>
+          sighting
+        </button>
+        <button class="tag-btn" data-tag="weather">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4.5 4.5 0 0 1 18 15H6z"/></svg>
+          weather
+        </button>
+        <button class="tag-btn" data-tag="location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          location
+        </button>
+      </div>
+      <button class="save-btn" id="saveBtn">add entry</button>
+    </div>
+  </div>
+
+  <div class="entries" id="entriesList"></div>
+</div>
+
+<script>
+const icons = {
+  sighting: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-3 4-3 6-3 6l3 3 3-3s0-2-3-6z"/><path d="M8 20c1-2 2-3 4-3s3 1 4 3"/></svg>',
+  weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4.5 4.5 0 0 1 18 15H6z"/></svg>',
+  location: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>'
+};
+
+const STORAGE_KEY = 'field-notes-entries';
+let activeTag = 'sighting';
+let entries = [];
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    entries = raw ? JSON.parse(raw) : [];
+  }catch(e){
+    entries = [];
+  }
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+
+function formatDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function render(){
+  const list = document.getElementById('entriesList');
+  document.getElementById('entryCount').textContent = entries.length + (entries.length === 1 ? ' entry recorded' : ' entries recorded');
+  if(entries.length === 0){
+    list.innerHTML = '<div class="empty">no entries yet, the page above is blank</div>';
+    return;
+  }
+  list.innerHTML = entries.slice().reverse().map((e, revIdx) => {
+    const idx = entries.length - 1 - revIdx;
+    return `<div class="entry">
+      <div class="entry-date">${formatDate(e.date)}</div>
+      <div class="entry-text">${escapeHtml(e.text)}</div>
+      <div>
+        <div class="entry-tag">${icons[e.tag]}${e.tag}</div>
+        <button class="delete-btn" data-idx="${idx}">remove</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.idx);
+      entries.splice(idx, 1);
+      save();
+      render();
+    });
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.querySelectorAll('.tag-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTag = btn.dataset.tag;
+  });
+});
+
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const input = document.getElementById('entryInput');
+  const text = input.value.trim();
+  if(!text) return;
+  entries.push({ text, tag: activeTag, date: new Date().toISOString() });
+  save();
+  input.value = '';
+  render();
+});
+
+load();
+render();
+</script>
+</body>
+</html>
