@@ -180,7 +180,7 @@ h1{
   </header>
 
   <div class="composer">
-    <textarea id="entryInput" placeholder="what did you notice today"></textarea>
+    <textarea id="entryInput" aria-label="new field note" placeholder="what did you notice today"></textarea>
     <div class="tag-row">
       <div class="tag-options">
         <button class="tag-btn active" data-tag="sighting">
@@ -283,6 +283,10 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   save();
   input.value = '';
   render();
+});
+
+document.getElementById('entryInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)) document.getElementById('saveBtn').click();
 });
 
 load();
